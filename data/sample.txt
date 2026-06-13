@@ -1,0 +1,7 @@
+Our company is TechCorp. We provide AI and software solutions.
+We offer services in Machine Learning, Web Development and Cloud Computing.
+Our support email is support@techcorp.com.
+Working hours are Monday to Friday, 9am to 6pm.
+We are located in Bangalore, India.
+Our CEO is Mr. Rajesh Kumar.
+We have 500 employees across India.
