@@ -1,17 +1,14 @@
-from fastapi import FastAPI
-from pydantic import BaseModel
-from chatbot import chain
+import streamlit as st
+from chatbot import get_answer
 
-app = FastAPI(title="RAG Chatbot API")
+st.set_page_config(page_title="Document Q&A Chatbot", page_icon="🤖")
+st.title("📄 Document Q&A Chatbot")
+st.write("Ask questions about your documents using RAG + LangChain + FAISS")
 
-class Query(BaseModel):
-    question: str
+query = st.text_input("Enter your question:")
 
-@app.get("/")
-def home():
-    return {"message": "RAG Chatbot is running!"}
-
-@app.post("/chat")
-def chat(query: Query):
-    result = chain.invoke({"question": query.question})
-    return {"answer": result["answer"]}
+if query:
+    with st.spinner("Searching documents..."):
+        answer = get_answer(query)
+    st.markdown("### Answer:")
+    st.write(answer)
